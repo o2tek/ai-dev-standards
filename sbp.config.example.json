@@ -1,0 +1,9 @@
+{
+  "include": [".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".py", ".ps1"],
+  "exclude": ["node_modules", ".git", "dist", "build", "coverage"],
+  "finalPaths": ["src/billing/"],
+  "safeReturns": ["deny", "empty", "error"],
+  "flagUnmarked": true,
+  "requireGuardTests": true,
+  "testPatterns": [".test.", ".spec.", "/test/", "/tests/", "__tests__/"]
+}

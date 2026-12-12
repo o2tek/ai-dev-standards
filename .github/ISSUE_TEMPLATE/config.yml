@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/o2tek/ai-dev-standards/discussions
+    about: Ask questions and share ideas in Discussions.
+  - name: Share your numbers
+    url: https://github.com/o2tek/ai-dev-standards/discussions/new?category=share-your-numbers
+    about: Tell us your estimate vs actual hours, by tier.
+  - name: Security problem
+    url: https://github.com/o2tek/ai-dev-standards/security/advisories/new
+    about: Report it privately. Please don't open a public issue.

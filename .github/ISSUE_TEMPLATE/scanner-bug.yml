@@ -1,0 +1,48 @@
+name: Scanner bug
+description: sbp-scan or scp-checkpoint did something wrong.
+title: "[scanner] "
+labels: ["scanner", "bug"]
+body:
+  - type: dropdown
+    id: script
+    attributes:
+      label: Which script?
+      options:
+        - sbp-scan.mjs
+        - scp-checkpoint.mjs
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Standards version (tag), Node version, and OS.
+      placeholder: v1.0, Node 22.12, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Paste the output as is. Remove secrets and private paths first.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Smallest sample that shows it
+      description: A marker line, a register row or a config file. Made-up data only.

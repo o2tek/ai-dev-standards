@@ -1,0 +1,40 @@
+# Runs the SBP placeholder scanner and the guard tests on every push and pull request.
+# Actions are pinned to full commit SHAs. The comment after each SHA is the release it was taken from.
+# To update, look up the new release's commit SHA and replace both.
+name: sbp-scan
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # In your own project, set --root to the folder that holds STUB-REGISTER.md.
+      - name: Placeholder scan
+        run: node scripts/sbp-scan.mjs --root examples
+      - name: Guard tests
+        run: node --test examples/test/permissions.test.mjs
+
+  # Copy this job into your deploy workflow, before the deploy step (SBP-5.8).
+  # It fails while any guards=yes placeholder is open.
+  # deploy-guard:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  #       with:
+  #         persist-credentials: false
+  #     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+  #       with:
+  #         node-version: 22
+  #     - run: node scripts/sbp-scan.mjs --root . --deploy

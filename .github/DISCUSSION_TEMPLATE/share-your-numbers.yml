@@ -1,0 +1,46 @@
+title: "[numbers] "
+labels: ["numbers"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share what happened when you used the standards. Made-up or anonymized project names are fine.
+        Please don't post client names, real data, secrets or anything that identifies a person.
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Highest tier reached
+      options:
+        - Fast
+        - Medium
+        - Final
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Work size
+      description: Number of work orders, and rough size of the codebase.
+      placeholder: 12 work orders, about 20k lines
+  - type: textarea
+    id: hours
+    attributes:
+      label: Hours, estimate vs actual
+      description: One line per work order or per tier. Include the ratio (actual ÷ first estimate midpoint) if you have it.
+      placeholder: |
+        WO-01 Fast: est 6–10 h, actual 9 h, ratio 1.1
+        WO-02 Medium: est 12–20 h, actual 31 h, ratio 1.9
+    validations:
+      required: true
+  - type: input
+    id: rounds
+    attributes:
+      label: Build–review rounds per work order (average)
+  - type: input
+    id: escapes
+    attributes:
+      label: Defects found after closure
+  - type: textarea
+    id: lessons
+    attributes:
+      label: What helped, what got in the way

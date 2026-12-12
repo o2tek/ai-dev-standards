@@ -1,0 +1,56 @@
+name: Protocol change
+description: Propose a change to SDP, SBP, SCP, SPP or a template.
+title: "[change] "
+labels: ["protocol-change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Changes follow SDP section 10. Name the rule IDs, say what goes wrong today, and what the change costs.
+        Please use made-up project names in examples.
+  - type: dropdown
+    id: standard
+    attributes:
+      label: Standard
+      multiple: true
+      options:
+        - SDP
+        - SBP
+        - SCP
+        - SPP
+        - Templates
+        - README
+    validations:
+      required: true
+  - type: input
+    id: rules
+    attributes:
+      label: Rule IDs affected
+      placeholder: SBP-4.1, SDP-5.3
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What happened, or what will happen, under the current rule?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Effect on security, data, cost and schedule. Does it loosen any rule or security floor?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Numbers or evidence
+      description: Estimate vs actual, rounds, escapes, anything measured.

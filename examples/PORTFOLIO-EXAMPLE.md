@@ -21,4 +21,4 @@ The projects below are made up. They show one owner running three projects under
 | TDP: move from Fast to Medium | Tier exit | Medium | Owner sign-off | Tidepool is about to get internal test data. Every placeholder tagged Medium must close, and the SSP floor for Medium must pass, before the registry changes. |
 
 
-Rules applied: [SDP](../SDP.md) sections 4, 5 and 7, and [SBP](../SBP.md).
+Rules applied: [SDP](../standards/SDP.md) sections 4, 5 and 7, and [SBP](../standards/SBP.md).

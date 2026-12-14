@@ -4,10 +4,10 @@ Short, separate standards for building software with AI agents, for one project 
 
 | Standard | File | Version | Load when |
 | --- | --- | --- | --- |
-| SDP, Standard Development Plan | [SDP.md](SDP.md) | 1.1 draft | Always: its agent card, plus the project's profile |
-| SBP, Standard Build Protocol | [SBP.md](SBP.md) | 1.1 | Build, test and review (gates G4–G6) |
-| SCP, Standard Code Protocol | [SCP.md](SCP.md) | 1.0 draft | Any code change: branches, commits, merges, rollback (gates G3–G7) |
-| SPP, Standard Progress Protocol | [SPP.md](SPP.md) | 1.0 draft | Any progress report: at milestones, on a schedule, on exceptions or on request |
+| SDP, Standard Development Plan | [standards/SDP.md](standards/SDP.md) | 1.1 draft | Always: its agent card, plus the project's profile |
+| SBP, Standard Build Protocol | [standards/SBP.md](standards/SBP.md) | 1.1 | Build, test and review (gates G4–G6) |
+| SCP, Standard Code Protocol | [standards/SCP.md](standards/SCP.md) | 1.0 draft | Any code change: branches, commits, merges, rollback (gates G3–G7) |
+| SPP, Standard Progress Protocol | [standards/SPP.md](standards/SPP.md) | 1.0 draft | Any progress report: at milestones, on a schedule, on exceptions or on request |
 | SSP, Standard Security Protocol | Planned | — | Security work or any S2+ change |
 | SRP, Standard Release and Recovery Protocol | Planned | — | Data backups, migrations, releases and deploys |
 
@@ -20,10 +20,11 @@ With AI agents writing the code and AI reviewers checking it, one fixed bar for 
 ## Layout
 
 ```text
-SDP.md                     parent standard
-SBP.md                     build protocol (child)
-SCP.md                     code protocol (child)
-SPP.md                     progress reporting (child)
+standards/
+  SDP.md                   parent standard
+  SBP.md                   build protocol (child)
+  SCP.md                   code protocol (child)
+  SPP.md                   progress reporting (child)
 CHANGELOG.md
 CONTRIBUTING.md            how to propose a change
 SECURITY.md                how to report a security problem

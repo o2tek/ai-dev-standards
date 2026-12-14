@@ -15,4 +15,4 @@ The projects are made up, the same ones as in the SDP examples.
 | Closure | Branch marked safe to delete; owner OKs it | Branch kept until the release is verified, then closed |
 
 
-Rules applied: [SCP](../SCP.md). Project details: [PORTFOLIO-EXAMPLE.md](PORTFOLIO-EXAMPLE.md).
+Rules applied: [SCP](../standards/SCP.md). Project details: [PORTFOLIO-EXAMPLE.md](PORTFOLIO-EXAMPLE.md).

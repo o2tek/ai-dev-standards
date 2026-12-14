@@ -126,4 +126,4 @@ A report goes out only when every line below holds.
 
 ## Appendix. Example reports
 
-A milestone report and a decision request, for made-up projects: [examples/REPORT-EXAMPLES.md](examples/REPORT-EXAMPLES.md). Blank template: [templates/PROGRESS-REPORT.md](templates/PROGRESS-REPORT.md).
+A milestone report and a decision request, for made-up projects: [examples/REPORT-EXAMPLES.md](../examples/REPORT-EXAMPLES.md). Blank template: [templates/PROGRESS-REPORT.md](../templates/PROGRESS-REPORT.md).

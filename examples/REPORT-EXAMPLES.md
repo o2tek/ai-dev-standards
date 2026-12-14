@@ -45,4 +45,4 @@ Do you approve option A for the HBL-31 migration?
 ```
 
 
-Rules applied: [SPP](../SPP.md). Template: [templates/PROGRESS-REPORT.md](../templates/PROGRESS-REPORT.md).
+Rules applied: [SPP](../standards/SPP.md). Template: [templates/PROGRESS-REPORT.md](../templates/PROGRESS-REPORT.md).

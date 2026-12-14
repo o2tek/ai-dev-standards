@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-14)
+
+- Layout only, no rule changes: the four standards moved from the repo root into `standards/` (history kept with `git mv`). README, examples and cross-links updated. The `v1.0` and `v1.1` tags keep the old root paths.
+
 ## 1.1 draft (2026-12-13)
 
 Lessons from an independent review of SBP against a project's existing process.

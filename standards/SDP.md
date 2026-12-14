@@ -248,4 +248,4 @@ Review them monthly, and at once when a warning shows. Fix the cause through sec
 
 ## Appendix A. Worked examples
 
-Three made-up projects and five work orders, classified: [examples/PORTFOLIO-EXAMPLE.md](examples/PORTFOLIO-EXAMPLE.md). They live in a separate file so agents don't load them by default.
+Three made-up projects and five work orders, classified: [examples/PORTFOLIO-EXAMPLE.md](../examples/PORTFOLIO-EXAMPLE.md). They live in a separate file so agents don't load them by default.

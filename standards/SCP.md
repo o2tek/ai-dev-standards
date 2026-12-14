@@ -193,4 +193,4 @@ A rule a tool enforces doesn't depend on an agent remembering it. Turn on each c
 
 ## Appendix. Worked examples
 
-Two work orders, one at Fast and one at Final: [examples/CODE-EXAMPLE.md](examples/CODE-EXAMPLE.md).
+Two work orders, one at Fast and one at Final: [examples/CODE-EXAMPLE.md](../examples/CODE-EXAMPLE.md).

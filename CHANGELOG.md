@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1 draft (2026-12-13)
+
+Lessons from an independent review of SBP against a project's existing process.
+
+- SBP section 1: what a tier can't do. It never removes a risk-class minimum, an issued criterion or a security floor (an S3 change at Fast still needs negative tests and an independent reviewer); outbound calls to an AI provider or API are not "local only", even with synthetic data; masked data is not synthetic data; a tier exit approves nothing else.
+- SBP section 3: Medium privacy now requires owner, retention and deletion rules before masked data arrives.
+- SBP section 4: final gates never drop; changing them takes a revised work order.
+- SBP-5.9: a reachable placeholder at Medium needs a named exception.
+- SDP section 6: tier exit, acceptance, merge and deploy are four separate decisions.
+- SDP section 10: every exception or tier reduction records its data and provider boundary, residual risk, trigger and evidence. "A tier label alone is not approval."
+- SDP section 11: an overrun triggers a tier review, never an automatic downgrade.
+- New `tools/` folder: HANDOFFS.md (file-based handoffs between agents) and AUTOMATION.md (unattended runs with hooks as guards), both drafts.
+
 ## 1.0 draft, update 2 (2026-12-12)
 
 - SDP: evidence levels L0–L3 in section 5 (no lower level proves a higher one); work-order states and their words in section 6; who may start agents in section 3; records are never rewritten, in section 10. Trimmed to about 2,000 words: the registry columns now live only in the template, and repeated text is cut.

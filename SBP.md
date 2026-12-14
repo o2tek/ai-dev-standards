@@ -1,12 +1,13 @@
 # Standard Build Protocol (SBP)
 
-Version 1.0 · Parent: [SDP](SDP.md) v1.0 draft · Rule IDs: SBP-<section>.<item>, for example SBP-5.2
+Version 1.1 · Parent: [SDP](SDP.md) v1.1 draft · Rule IDs: SBP-<section>.<item>, for example SBP-5.2
 
 ## Agent card
 
 Load this for build, test and review work (SDP gates G4–G6). The work order's tier comes from SDP section 5; this protocol says what each tier requires.
 
 - Pick a tier per facet before building (section 3). A human picks the tier for security and privacy facets.
+- The tier lowers build depth only. Risk-class minimums, issued criteria and security floors apply at every tier (section 1).
 - Every placeholder gets an SBP-STUB marker and a register row in the same commit (section 5).
 - A placeholder on a security, permission or data path fails closed: deny, empty or error.
 - What blocks a merge, and the round cap, depend on the tier (section 4).
@@ -20,7 +21,14 @@ The tier follows the data. Rigor is set per facet, per work order, before buildi
 
 - A facet that can reach real users or real data is Final (SDP hard rule 3).
 - A human picks the tier for security and privacy facets.
-- A facet's tier can be raised at any time; lowering it needs a human's OK.
+- A facet's tier can be raised at any time; lowering it needs a human's OK, recorded as SDP section 10 says.
+
+What a tier can't do:
+
+1. **Remove a minimum.** The tier sets how complete the build is. It never removes something the risk class (SDP section 5), an issued acceptance criterion or a security floor requires. An S3 change at Fast still needs negative tests on its authority boundaries and an independent reviewer.
+2. **Treat outbound calls as local.** "Local only" means nothing leaves the machine. Sending data to an outside AI provider or API, even synthetic data, makes the data access, security and privacy facets at least Medium.
+3. **Treat masked data as synthetic.** Masked data is real data that was changed. Before it arrives, it needs an owner and retention and deletion rules.
+4. **Approve anything.** A tier exit, acceptance, merge and deploy are separate decisions (SDP section 6).
 
 ## 2. Tiers and gates
 
@@ -43,7 +51,7 @@ The tier follows the data. Rigor is set per facet, per work order, before buildi
 | Feature code | ✅ happy path end to end | ✅ main paths and common errors | ✅ all paths in the spec |
 | Data access and permissions | ◐ fake data only, read-only by default | ✅ real permission checks, test or masked data | ✅ real data, least privilege, audited |
 | Security controls (auth, egress, secrets) | ○ fail-closed placeholders, local only | ◐ real controls on exposed paths | ✅ full controls plus independent review |
-| Privacy and data protection | ○ no personal data allowed | ◐ masking, retention rules drafted | ✅ enforced and tested |
+| Privacy and data protection | ○ no personal data allowed | ✅ masking; owner, retention and deletion set before masked data arrives | ✅ enforced and tested |
 | Error handling | ◐ fails loudly, no silent catch | ✅ expected errors handled | ✅ every error path handled and tested |
 | Logging and audit | ◐ basic logs | ✅ structured logs, no secrets or prompts | ✅ audit trail, alerting |
 | Process lifecycle and cleanup | ◐ nothing left behind on a normal stop | ✅ normal and error stops clean | ✅ every stop path proven, including external stops |
@@ -66,6 +74,8 @@ The tier follows the data. Rigor is set per facet, per work order, before buildi
 
 Every non-blocking finding becomes a follow-up tagged with the tier that must close it.
 
+**Final gates never drop.** "Tests each round" sets the cadence while building. The final checks a work order was issued with still run on the final commit. Changing them takes a revised work order, not a new tier label.
+
 ## 5. Placeholders
 
 1. **Marker.** One comment line per stub, in this exact shape:
@@ -77,6 +87,7 @@ Every non-blocking finding becomes a follow-up tagged with the tier that must cl
 6. **Final sweep.** Before Final, compare the plan's full item list with the register, so items never built and never stubbed show up too.
 7. **Guard tests.** Every `guards=yes` stub has a test that names its ID (for example `STB-0001 denies`) and proves the stub returns its safe answer. The scanner fails a guard stub with no such test.
 8. **No deploy with an open guard.** Nothing deploys to a shared environment while a `guards=yes` stub is open. `sbp-scan --deploy` fails if one is; run it in every deploy job.
+9. **Reachable placeholders at Medium.** Medium allows placeholders only where users can't reach them. A deliberate reachable one (for example a stand-in model users can call) needs a named exception (SDP section 10), and its register row says so.
 
 ### Instruction block for coding agents
 

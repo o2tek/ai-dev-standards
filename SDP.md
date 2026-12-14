@@ -1,6 +1,6 @@
 # Standard Development Plan (SDP)
 
-Version 1.0 draft · 2026-12-12 · Children: [SBP](SBP.md) (build), [SCP](SCP.md) (code), [SPP](SPP.md) (progress), SSP and SRP (planned)
+Version 1.1 draft · 2026-12-13 · Children: [SBP](SBP.md) (build), [SCP](SCP.md) (code), [SPP](SPP.md) (progress), SSP and SRP (planned)
 
 ## Agent card
 
@@ -77,7 +77,7 @@ One person can hold several human roles. An agent can hold several agent roles, 
 | Planner | Agent | Work orders, classification, plans, estimates |
 | Builder | Agent | Builds inside a work order; never widens its scope |
 | Reviewer | Agent | Independent, read-only review |
-| Specialist | Agent | Read-only advice on one area (security, data, performance, accessibility) |
+| Specialist | Agent | Read-only advice on one area |
 
 Human-only decisions. An agent never makes these:
 
@@ -129,7 +129,7 @@ How they combine:
 1. The tier follows data exposure, not preference or deadline.
 2. Real data, real users or any S4 step means Final.
 3. S3 work runs at Fast or Medium only on synthetic or test data, with its security controls as fail-closed placeholders registered against the tier that must finish them.
-4. Moving up a tier passes an owner-approved gate (SBP tier exits). Moving down needs owner approval and proof that exposure really dropped.
+4. Moving up a tier passes an owner-approved gate (SBP tier exits). Moving down needs owner approval, proof that exposure really dropped, and a record (section 10).
 5. Every control deferred to a later tier becomes a tracked item tagged with that tier.
 
 **Evidence level** (set by where a proof ran):
@@ -158,7 +158,7 @@ Every work order passes seven gates in order. Outputs go into the work order rec
 | G7 Integrate and close | Merge, clean up, record | Closure record | SCP; SPP; SRP for data or deploys |
 
 - A missing input or an open question stops the gate. Ask; don't guess.
-- Acceptance does not authorize a merge, push or deploy unless the work order says so.
+- A tier exit, acceptance, merge and deploy are separate decisions. None authorizes another unless the work order says so.
 
 **States.** A work order is always in exactly one of these. Use only these words.
 
@@ -205,7 +205,7 @@ Done means every line holds. Code existing is not done.
 
 - The outcome, boundaries, risk class, tier and review path are recorded.
 - Acceptance criteria pass on the final commit, including negative cases at S3 and above.
-- Nothing outside the scope changed, and no test data, processes or containers are left behind.
+- Nothing outside the scope changed; no test data, processes or containers left behind.
 - Every placeholder is registered and tagged with its closing tier. None is open at Final.
 - Every follow-up has an owner and a closing tier or date.
 - Who may merge, release and clean up is stated.
@@ -221,7 +221,7 @@ Standards change on purpose, through a decision record, never by drift.
 4. Update the standard that owns the rule, bump its version, add a changelog line.
 5. Children and profiles citing the rule check the new version.
 
-**Exceptions.** A profile can hold a time-boxed exception: rule ID, reason, owner, expiry and a compensating control. Expired exceptions block new work. Time pressure or an agent's recommendation is never by itself a reason.
+**Exceptions and tier reductions.** Record each one: rule ID, data and provider boundary, owner, residual risk, expiry or promotion trigger, compensating control, and the evidence needed before wider use. **A tier label alone is not approval.** Expired exceptions block new work. Time pressure or an agent's recommendation is never by itself a reason.
 
 **Records are never rewritten.** An issued work order, evidence entry, review, decision or report stays as written. A correction is a new, dated entry that names what it corrects. Living indexes may be updated if their change date shows.
 
@@ -237,12 +237,12 @@ Track five numbers per work order and roll them up per project.
 | Placeholders opened vs closed | Open count growing near a tier exit |
 | Escapes: defects found after closure | Any at Final |
 
-Review them monthly, and at once when a warning shows. Fix the cause through section 10.
+Review them monthly, and at once when a warning shows. Fix the cause through section 10. An overrun triggers a review of the tier, never an automatic downgrade.
 
 ## 12. Adoption in a project
 
 1. Add the project to the portfolio registry and write its profile.
-2. Point the agents' instruction file (AGENTS.md, CLAUDE.md or similar) to the standards at a pinned version, and to the profile. Never copy the standards in; copies drift.
+2. Point the agents' instruction file to the standards at a pinned version, and to the profile. Never copy the standards in; copies drift.
 3. Add the templates and automated checks: placeholder scanner, checkpoint script, secret scan, required reviews on protected paths.
 4. Run one small work order end to end as a trial, and feed any friction back through section 10.
 

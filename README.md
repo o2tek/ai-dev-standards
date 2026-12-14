@@ -4,8 +4,8 @@ Short, separate standards for building software with AI agents, for one project 
 
 | Standard | File | Version | Load when |
 | --- | --- | --- | --- |
-| SDP, Standard Development Plan | [SDP.md](SDP.md) | 1.0 draft | Always: its agent card, plus the project's profile |
-| SBP, Standard Build Protocol | [SBP.md](SBP.md) | 1.0 | Build, test and review (gates G4–G6) |
+| SDP, Standard Development Plan | [SDP.md](SDP.md) | 1.1 draft | Always: its agent card, plus the project's profile |
+| SBP, Standard Build Protocol | [SBP.md](SBP.md) | 1.1 | Build, test and review (gates G4–G6) |
 | SCP, Standard Code Protocol | [SCP.md](SCP.md) | 1.0 draft | Any code change: branches, commits, merges, rollback (gates G3–G7) |
 | SPP, Standard Progress Protocol | [SPP.md](SPP.md) | 1.0 draft | Any progress report: at milestones, on a schedule, on exceptions or on request |
 | SSP, Standard Security Protocol | Planned | — | Security work or any S2+ change |
@@ -42,6 +42,9 @@ examples/
   REPORT-EXAMPLES.md       a milestone report and a decision request
   STUB-REGISTER.md, src/   scanner example
   test/                    guard test for the example placeholder
+tools/
+  AUTOMATION.md            patterns for unattended agent runs (draft)
+  HANDOFFS.md              file-based handoffs between agents (draft)
 scripts/
   sbp-scan.mjs             placeholder scanner (Node 18+, no dependencies)
   scp-checkpoint.mjs       pre-change checkpoint for SCP (Node 18+, no dependencies)
@@ -51,6 +54,15 @@ scripts/
   DISCUSSION_TEMPLATE/     "Share your numbers" form
 ```
 
+## Tools
+
+Guides for running the standards day to day. They follow the standards and add no rules of their own.
+
+| Guide | Use it for |
+| --- | --- |
+| [tools/HANDOFFS.md](tools/HANDOFFS.md) | Handing work between agents, sessions or vendors with a task file and a response file |
+| [tools/AUTOMATION.md](tools/AUTOMATION.md) | Letting an agent work through a queue of work orders unattended, with hooks as guards |
+
 ## Adopting it in a project
 
 1. Add the project to your copy of `templates/PORTFOLIO-REGISTRY.md`.
@@ -59,7 +71,7 @@ scripts/
 
    ```markdown
    ## Development standards
-   Follow AI Dev Standards v1.0 at <path or URL to this repo>.
+   Follow AI Dev Standards v1.1 at <path or URL to this repo>.
    - Always read the SDP agent card and this project's PROJECT-PROFILE.md.
    - Load SCP for any code change, SBP for build, test and review work, SPP for progress reports, and SSP for security work.
    - Human-only decisions are listed in SDP section 3. Never make them.
